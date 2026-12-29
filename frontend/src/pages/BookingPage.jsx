@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { api, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 
 function BookingPage() {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const slotId = searchParams.get('slot')
   const navigate = useNavigate()
+  const { user: authUser, ready, openAuth } = useAuth()
 
   const [provider, setProvider] = useState(null)
   const [slot, setSlot] = useState(null)
@@ -20,12 +22,17 @@ function BookingPage() {
   const { register, handleSubmit, formState: { errors } } = useForm()
 
   useEffect(() => {
+    if (!ready) return
     fetchData()
-  }, [id, slotId])
+  }, [id, slotId, ready, authUser])
 
   async function fetchData() {
-    const me = await getSession()
-    if (!me) { navigate('/auth'); return }
+    const me = authUser || await getSession()
+    if (!me) {
+      openAuth({ mode: 'login' })
+      setLoading(false)
+      return
+    }
     setUser(me)
 
     try {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../lib/auth-context'
 
 const PARENT_STEPS = [
   {
@@ -162,6 +163,7 @@ const PARENT_STEPS = [
 
 export default function HowItWorksPage() {
   const navigate = useNavigate()
+  const { openAuth } = useAuth()
   const [activeStep, setActiveStep] = useState(1)
   const [animating, setAnimating] = useState(false)
 
@@ -207,7 +209,7 @@ export default function HowItWorksPage() {
           <button onClick={() => navigate('/search')} style={{ background: 'transparent', border: '1.5px solid #dde4ed', padding: '8px 18px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', color: '#3A3A3A' }}>
             Find a space 🔍
           </button>
-          <button onClick={() => navigate('/auth')} style={{ background: '#F5A623', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 0 #c8831a' }}>
+          <button onClick={() => openAuth({ mode: 'signup' })} style={{ background: '#F5A623', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 0 #c8831a' }}>
             Get started →
           </button>
         </div>
@@ -338,7 +340,7 @@ export default function HowItWorksPage() {
             Find a space 🔍
           </button>
           <button
-            onClick={() => navigate('/auth')}
+            onClick={() => openAuth({ mode: 'signup' })}
             style={{ background: '#fff', color: '#3A3A3A', border: '2px solid #dde4ed', padding: '14px 28px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 15, fontWeight: 700, cursor: 'pointer' }}
           >
             Create account

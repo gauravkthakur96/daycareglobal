@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { api, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 
 const AMENITIES = [
     '❄️ AC facility',
@@ -27,13 +28,15 @@ function ProviderDashboard() {
     const [updating, setUpdating] = useState(false)
     const [selectedAmenities, setSelectedAmenities] = useState([])
     const navigate = useNavigate()
+    const { user, ready, openAuth } = useAuth()
 
     const { register, handleSubmit, reset, formState: { errors } } = useForm()
     const { register: registerEdit, handleSubmit: handleEditSubmit, reset: resetEdit, formState: { errors: editErrors } } = useForm()
 
     useEffect(() => {
+        if (!ready) return
         fetchProviderData()
-    }, [])
+    }, [ready, user])
 
     function toggleAmenity(amenity) {
         setSelectedAmenities(prev =>
@@ -45,7 +48,7 @@ function ProviderDashboard() {
 
     async function fetchProviderData() {
         const me = await getSession()
-        if (!me) { navigate('/auth'); return }
+        if (!me) { openAuth({ mode: 'login' }); setLoading(false); return }
 
         try {
             const providerData = await api('/api/me/provider')

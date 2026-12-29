@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 
 const STATUS_CONFIG = {
   pending:   { label: 'Pending',   bg: '#FEF6E7', color: '#b07010', dot: '#F5A623' },
@@ -21,14 +22,16 @@ export default function MyBookingsPage() {
   const [loading, setLoading] = useState(true)
   const [profile, setProfile] = useState(null)
   const navigate = useNavigate()
+  const { user, ready, openAuth } = useAuth()
 
   useEffect(() => {
+    if (!ready) return
     fetchBookings()
-  }, [])
+  }, [ready, user])
 
   async function fetchBookings() {
     const me = await getSession()
-    if (!me) { navigate('/auth'); return }
+    if (!me) { openAuth({ mode: 'login' }); setLoading(false); return }
     setProfile(me)
 
     try {

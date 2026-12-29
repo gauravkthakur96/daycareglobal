@@ -1,4 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
+import { AuthProvider } from './lib/auth'
+import AuthModal from './components/AuthModal'
 import HomePage from './pages/HomePage'
 import AuthPage from './pages/AuthPage'
 import OnboardPage from './pages/OnboardPage'
@@ -13,6 +15,8 @@ import AdminPage from './pages/AdminPage'
 
 function App() {
   return (
+    <AuthProvider>
+      <AuthModal />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/auth" element={<AuthPage />} />
@@ -26,6 +30,7 @@ function App() {
       <Route path="/my-bookings" element={<MyBookingsPage />} />
       <Route path="/admin" element={<AdminPage />} />
     </Routes>
+    </AuthProvider>
   )
 }
 

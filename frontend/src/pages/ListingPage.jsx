@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { api, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 import Navbar from '../components/Navbar'
 import { SpaceCover } from '../components/illustrations'
 
@@ -20,6 +21,7 @@ function ListingPage() {
   const [selectedSlot, setSelectedSlot] = useState(null)
   const [loading, setLoading] = useState(true)
   const reduceMotion = useReducedMotion()
+  const { openAuth } = useAuth()
 
   useEffect(() => {
     async function fetchProvider() {
@@ -212,12 +214,13 @@ function ListingPage() {
                   return
                 }
                 const session = await getSession()
+                const slotParam = selectedSlot ? `?slot=${selectedSlot.id}` : ''
+                const bookingPath = `/booking/${provider.id}${slotParam}`
                 if (!session) {
-                  navigate('/auth')
+                  openAuth({ mode: 'login', next: bookingPath })
                   return
                 }
-                const slotParam = selectedSlot ? `?slot=${selectedSlot.id}` : ''
-                navigate(`/booking/${provider.id}${slotParam}`)
+                navigate(bookingPath)
               }}
               style={{ width: '100%', background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 16, padding: '14px 16px', fontWeight: 800, cursor: 'pointer', marginBottom: 12 }}
             >

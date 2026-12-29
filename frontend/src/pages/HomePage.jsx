@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { api } from '../lib/api'
 import Navbar from '../components/Navbar'
+import { useAuth } from '../lib/auth-context'
 import { SpaceCover } from '../components/illustrations'
 import { fadeUp, stagger } from '../lib/motion'
 
@@ -41,6 +42,7 @@ export default function HomePage() {
   const [age, setAge] = useState('')
   const [type, setType] = useState('')
   const navigate = useNavigate()
+  const { user, openAuth } = useAuth()
 
   useEffect(() => {
     async function fetchProviders() {
@@ -217,7 +219,7 @@ export default function HomePage() {
             <h2 style={{ fontFamily: "'Fredoka',sans-serif", color: '#fff', fontSize: 28, marginBottom: 6 }}>Run a daycare or play school?</h2>
             <p style={{ color: 'rgba(255,255,255,.7)', fontWeight: 600 }}>List your space and receive booking requests from parents.</p>
           </div>
-          <button onClick={() => navigate('/auth')} style={{ background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
+          <button onClick={() => user?.role === 'provider' ? navigate('/dashboard') : openAuth({ mode: 'signup', next: '/onboard' })} style={{ background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
         </div>
       </section>
 

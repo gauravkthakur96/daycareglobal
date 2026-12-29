@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { api, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 
 const AMENITIES = [
   '❄️ AC facility',
@@ -27,6 +28,7 @@ function OnboardPage() {
   const [error, setError] = useState(null)
   const [formData, setFormData] = useState({})
   const navigate = useNavigate()
+  const { openAuth } = useAuth()
 
   const { register, handleSubmit, formState: { errors } } = useForm()
 
@@ -45,7 +47,7 @@ function OnboardPage() {
 
     const me = await getSession()
     if (!me) {
-      navigate('/auth')
+      openAuth({ mode: 'login' })
       setUploading(false)
       return
     }
@@ -76,7 +78,8 @@ function OnboardPage() {
     try {
       const me = await getSession()
       if (!me) {
-        navigate('/auth')
+        openAuth({ mode: 'login' })
+        setSubmitting(false)
         return
       }
 

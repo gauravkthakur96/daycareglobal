@@ -1,30 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { clearSession, getSession } from '../lib/api'
+import { useAuth } from '../lib/auth-context'
 
 export default function Navbar() {
-  const [user, setUser] = useState(null)
-  const [profile, setProfile] = useState(null)
+  const { user, openAuth, logout } = useAuth()
+  const profile = user
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()
 
-  useEffect(() => {
-    async function getUser() {
-      const me = await getSession()
-      if (me) {
-        setUser(me)
-        setProfile(me)
-      }
-    }
-    getUser()
-  }, [])
-
   function handleLogout() {
-    clearSession()
-    setUser(null)
-    setProfile(null)
     setMenuOpen(false)
-    navigate('/')
+    logout()
   }
 
   function go(path) {
@@ -74,8 +60,8 @@ export default function Navbar() {
 
             {!user ? (
               <>
-                <button className="dcg-link" onClick={() => navigate('/auth')} style={{ border: '1px solid #e4ebf1', color: '#172C4D' }}>Login</button>
-                <button onClick={() => navigate('/auth')} style={{ background: '#FFA51B', color: '#fff', border: 'none', padding: '10px 16px', borderRadius: 999, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
+                <button className="dcg-link" onClick={() => openAuth({ mode: 'login' })} style={{ border: '1px solid #e4ebf1', color: '#172C4D' }}>Login</button>
+                <button onClick={() => openAuth({ mode: 'signup', next: '/onboard' })} style={{ background: '#FFA51B', color: '#fff', border: 'none', padding: '10px 16px', borderRadius: 999, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
                   List your space
                 </button>
               </>
@@ -106,7 +92,7 @@ export default function Navbar() {
           {profile?.role === 'provider' && <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/dashboard')}>Dashboard</button>}
         </div>
         {!user ? (
-          <button onClick={() => go('/auth')} style={{ width: '100%', background: '#FFA51B', color: '#fff', border: 'none', padding: 14, borderRadius: 16, fontWeight: 800, cursor: 'pointer' }}>Login / Sign up</button>
+          <button onClick={() => { setMenuOpen(false); openAuth({ mode: 'login' }) }} style={{ width: '100%', background: '#FFA51B', color: '#fff', border: 'none', padding: 14, borderRadius: 16, fontWeight: 800, cursor: 'pointer' }}>Login / Sign up</button>
         ) : (
           <button onClick={handleLogout} style={{ width: '100%', background: '#FEE2E2', color: '#991b1b', border: 'none', padding: 14, borderRadius: 16, fontWeight: 800, cursor: 'pointer' }}>Logout</button>
         )}
