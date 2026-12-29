@@ -8,13 +8,14 @@ export default {
     extend: {
       colors: {
         dcg: {
-          blue:       '#4AABCF',
-          'blue-l':   '#EAF6FB',
+          blue:       '#43ACD0',
+          'blue-l':   '#E7F6FB',
           green:      '#7BBF3E',
           'green-l':  '#EEF7E4',
-          orange:     '#F5A623',
-          'orange-l': '#FEF6E7',
-          dark:       '#3A3A3A',
+          orange:     '#FFA51B',
+          'orange-l': '#FFF4E4',
+          dark:       '#172C4D',
+          ivory:      '#F5F8F7',
         }
       },
       fontFamily: {

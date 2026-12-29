@@ -9,18 +9,17 @@ export default function Navbar() {
   const navigate = useNavigate()
 
   useEffect(() => {
+    async function getUser() {
+      const me = await getSession()
+      if (me) {
+        setUser(me)
+        setProfile(me)
+      }
+    }
     getUser()
   }, [])
 
-  async function getUser() {
-    const me = await getSession()
-    if (me) {
-      setUser(me)
-      setProfile(me)
-    }
-  }
-
-  async function handleLogout() {
+  function handleLogout() {
     clearSession()
     setUser(null)
     setProfile(null)
@@ -28,147 +27,89 @@ export default function Navbar() {
     navigate('/')
   }
 
-  function navLink(label, path) {
-    return (
-      <span
-        onClick={() => { navigate(path); setMenuOpen(false) }}
-        style={{ fontSize: 14, fontWeight: 600, color: '#666', cursor: 'pointer', padding: '8px 0', display: 'block' }}
-      >
-        {label}
-      </span>
-    )
+  function go(path) {
+    navigate(path)
+    setMenuOpen(false)
   }
 
   return (
     <>
       <style>{`
-        .dcg-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; background: rgba(255,253,248,.95); backdrop-filter: blur(12px); border-bottom: 1.5px solid rgba(74,171,207,.12); position: sticky; top: 0; z-index: 200; }
-        .dcg-nav-links { display: flex; align-items: center; gap: 20px; }
-        .dcg-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-        .dcg-hamburger span { width: 24px; height: 2px; background: #3A3A3A; border-radius: 2px; display: block; transition: all .3s; }
-        .dcg-mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #fff; z-index: 300; padding: 24px; flex-direction: column; }
+        .dcg-shell { position: sticky; top: 0; z-index: 200; padding: 16px 20px 0; }
+        .dcg-nav { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(16px); border: 1px solid rgba(23,44,77,.08); border-radius: 999px; box-shadow: 0 10px 30px rgba(23,44,77,.06); }
+        .dcg-nav-links { display: flex; align-items: center; gap: 8px; }
+        .dcg-link { border: none; background: transparent; color: #5c6b80; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; padding: 8px 12px; border-radius: 999px; }
+        .dcg-link:hover { background: #F5F8F7; color: #172C4D; }
+        .dcg-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+        .dcg-hamburger span { width: 20px; height: 2px; background: #172C4D; border-radius: 2px; display: block; }
+        .dcg-mobile-menu { display: none; position: fixed; inset: 0; background: #fff; z-index: 300; padding: 24px; flex-direction: column; }
         .dcg-mobile-menu.open { display: flex; }
-        @media (max-width: 768px) {
-          .dcg-nav { padding: 14px 20px; }
+        @media (max-width: 860px) {
           .dcg-nav-links { display: none; }
           .dcg-hamburger { display: flex; }
         }
       `}</style>
 
-      <nav className="dcg-nav">
-        {/* Logo */}
-        <div
-          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
-          onClick={() => navigate('/')}
-        >
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: '#3A3A3A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <span style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: 16, letterSpacing: -1 }}>
-              <span style={{ color: '#4AABCF' }}>D</span>
-              <span style={{ color: '#7BBF3E' }}>C</span>
-              <span style={{ color: '#F5A623' }}>G</span>
-            </span>
-          </div>
-          <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 20, fontWeight: 700, color: '#3A3A3A' }}>
-            Daycare <span style={{ color: '#4AABCF' }}>Global</span>
-          </span>
-        </div>
-
-        {/* Desktop links */}
-        <div className="dcg-nav-links">
-          <span onClick={() => navigate('/search')} style={{ fontSize: 14, fontWeight: 600, color: '#666', cursor: 'pointer' }}>Explore</span>
-
-          {!user && (
-            <>
-              <span onClick={() => navigate('/how-it-works')} style={{ fontSize: 14, fontWeight: 600, color: '#666', cursor: 'pointer' }}>How it works</span>
-              <button onClick={() => navigate('/auth')} style={{ background: 'transparent', border: '1.5px solid #dde4ed', padding: '8px 18px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', color: '#3A3A3A' }}>Login</button>
-              <button onClick={() => navigate('/auth')} style={{ background: '#F5A623', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 0 #c8831a' }}>List your space ↗</button>
-            </>
-          )}
-
-          {user && (
-            <>
-              <span onClick={() => navigate('/my-bookings')} style={{ fontSize: 14, fontWeight: 600, color: '#666', cursor: 'pointer' }}>My bookings</span>
-              {profile?.role === 'admin' && <span onClick={() => navigate('/admin')} style={{ fontSize: 14, fontWeight: 600, color: '#666', cursor: 'pointer' }}>Admin panel</span>}
-              {profile?.role === 'provider' && <button onClick={() => navigate('/dashboard')} style={{ background: 'transparent', border: '1.5px solid #dde4ed', padding: '8px 18px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', color: '#3A3A3A' }}>My dashboard</button>}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#EAF6FB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#1e7fa8', flexShrink: 0 }}>
-                  {profile?.full_name?.charAt(0).toUpperCase() || 'U'}
-                </div>
-                <span style={{ fontSize: 14, fontWeight: 600, color: '#3A3A3A' }}>{profile?.full_name?.split(' ')[0]} 👋</span>
-              </div>
-              <button onClick={handleLogout} style={{ background: 'transparent', border: 'none', fontSize: 13, fontWeight: 700, color: '#aaa', cursor: 'pointer' }}>Logout</button>
-            </>
-          )}
-        </div>
-
-        {/* Hamburger */}
-        <button className="dcg-hamburger" onClick={() => setMenuOpen(true)}>
-          <span/><span/><span/>
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      <div className={`dcg-mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 10, background: '#3A3A3A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: 16, letterSpacing: -1 }}>
-                <span style={{ color: '#4AABCF' }}>D</span>
+      <div className="dcg-shell">
+        <nav className="dcg-nav">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('/')}>
+            <div style={{ width: 36, height: 36, borderRadius: 12, background: '#172C4D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: 14, letterSpacing: -1 }}>
+                <span style={{ color: '#43ACD0' }}>D</span>
                 <span style={{ color: '#7BBF3E' }}>C</span>
-                <span style={{ color: '#F5A623' }}>G</span>
+                <span style={{ color: '#FFA51B' }}>G</span>
               </span>
             </div>
-            <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 20, fontWeight: 700 }}>Daycare <span style={{ color: '#4AABCF' }}>Global</span></span>
+            <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 18, fontWeight: 700, color: '#172C4D' }}>
+              Daycare <span style={{ color: '#43ACD0' }}>Global</span>
+            </span>
           </div>
-          <button onClick={() => setMenuOpen(false)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: '#aaa' }}>✕</button>
-        </div>
 
-        {/* Mobile nav links */}
-        <div style={{ flex: 1 }}>
-          {navLink('🔍 Explore', '/search')}
-          {navLink('✨ How it works', '/how-it-works')}
-          {user && navLink('📋 My bookings', '/my-bookings')}
-          {profile?.role === 'admin' && navLink('🔧 Admin panel', '/admin')}
-          {profile?.role === 'provider' && navLink('🏠 My dashboard', '/dashboard')}
-        </div>
+          <div className="dcg-nav-links">
+            <button className="dcg-link" onClick={() => navigate('/search')}>Explore</button>
+            <button className="dcg-link" onClick={() => navigate('/how-it-works')}>How it works</button>
+            {user && <button className="dcg-link" onClick={() => navigate('/my-bookings')}>My bookings</button>}
+            {profile?.role === 'admin' && <button className="dcg-link" onClick={() => navigate('/admin')}>Admin</button>}
+            {profile?.role === 'provider' && <button className="dcg-link" onClick={() => navigate('/dashboard')}>Dashboard</button>}
 
-        {/* Mobile auth buttons */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 24 }}>
-          {!user ? (
-            <>
-              <button
-                onClick={() => { navigate('/auth'); setMenuOpen(false) }}
-                style={{ width: '100%', background: '#F5A623', color: '#fff', border: 'none', padding: '14px', borderRadius: 14, fontFamily: "'Nunito',sans-serif", fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 0 #c8831a' }}
-              >
-                List your space ↗
-              </button>
-              <button
-                onClick={() => { navigate('/auth'); setMenuOpen(false) }}
-                style={{ width: '100%', background: '#fff', color: '#3A3A3A', border: '2px solid #dde4ed', padding: '14px', borderRadius: 14, fontFamily: "'Nunito',sans-serif", fontSize: 15, fontWeight: 700, cursor: 'pointer' }}
-              >
-                Login / Sign up
-              </button>
-            </>
-          ) : (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', background: '#FFFDF8', borderRadius: 14, marginBottom: 4 }}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#EAF6FB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: '#1e7fa8' }}>
-                  {profile?.full_name?.charAt(0).toUpperCase() || 'U'}
-                </div>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#3A3A3A' }}>{profile?.full_name}</div>
-                  <div style={{ fontSize: 12, color: '#aaa', fontWeight: 600, textTransform: 'capitalize' }}>{profile?.role}</div>
-                </div>
-              </div>
-              <button
-                onClick={handleLogout}
-                style={{ width: '100%', background: '#FEE2E2', color: '#991b1b', border: 'none', padding: '14px', borderRadius: 14, fontFamily: "'Nunito',sans-serif", fontSize: 15, fontWeight: 700, cursor: 'pointer' }}
-              >
-                Logout
-              </button>
-            </>
-          )}
+            {!user ? (
+              <>
+                <button className="dcg-link" onClick={() => navigate('/auth')} style={{ border: '1px solid #e4ebf1', color: '#172C4D' }}>Login</button>
+                <button onClick={() => navigate('/auth')} style={{ background: '#FFA51B', color: '#fff', border: 'none', padding: '10px 16px', borderRadius: 999, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
+                  List your space
+                </button>
+              </>
+            ) : (
+              <>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#172C4D', padding: '0 6px' }}>{profile?.full_name?.split(' ')[0]}</span>
+                <button className="dcg-link" onClick={handleLogout}>Logout</button>
+              </>
+            )}
+          </div>
+
+          <button className="dcg-hamburger" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+            <span /><span /><span />
+          </button>
+        </nav>
+      </div>
+
+      <div className={`dcg-mobile-menu ${menuOpen ? 'open' : ''}`}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28 }}>
+          <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 20, fontWeight: 700, color: '#172C4D' }}>Daycare Global</span>
+          <button onClick={() => setMenuOpen(false)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: '#8aa' }}>✕</button>
         </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+          <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/search')}>Explore</button>
+          <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/how-it-works')}>How it works</button>
+          {user && <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/my-bookings')}>My bookings</button>}
+          {profile?.role === 'admin' && <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/admin')}>Admin</button>}
+          {profile?.role === 'provider' && <button className="dcg-link" style={{ textAlign: 'left' }} onClick={() => go('/dashboard')}>Dashboard</button>}
+        </div>
+        {!user ? (
+          <button onClick={() => go('/auth')} style={{ width: '100%', background: '#FFA51B', color: '#fff', border: 'none', padding: 14, borderRadius: 16, fontWeight: 800, cursor: 'pointer' }}>Login / Sign up</button>
+        ) : (
+          <button onClick={handleLogout} style={{ width: '100%', background: '#FEE2E2', color: '#991b1b', border: 'none', padding: 14, borderRadius: 16, fontWeight: 800, cursor: 'pointer' }}>Logout</button>
+        )}
       </div>
     </>
   )

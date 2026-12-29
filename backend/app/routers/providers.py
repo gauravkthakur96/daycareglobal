@@ -2,7 +2,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from ..auth import get_current_user, require_admin
 from ..database import get_db
@@ -61,16 +61,22 @@ def list_providers(
     city: Optional[str] = None,
     type: Optional[str] = None,
     q: Optional[str] = None,
+    age_months: Optional[int] = None,
     limit: Optional[int] = None,
     db: Session = Depends(get_db),
 ):
-    query = db.query(Provider).filter(Provider.status == "active")
+    query = db.query(Provider).options(selectinload(Provider.slots)).filter(Provider.status == "active")
     if city:
         query = query.filter(Provider.city == city)
     if type:
         query = query.filter(Provider.type == type)
     if q:
         query = query.filter(Provider.name.ilike(f"%{q}%"))
+    if age_months is not None:
+        query = query.filter(
+            Provider.age_min_months <= age_months,
+            Provider.age_max_years * 12 >= age_months,
+        )
     query = query.order_by(Provider.created_at.desc())
     if limit:
         query = query.limit(limit)
@@ -136,7 +142,12 @@ def update_provider(
 
 @router.get("/api/providers/{provider_id}")
 def get_provider(provider_id: int, db: Session = Depends(get_db)):
-    provider = db.get(Provider, provider_id)
+    provider = (
+        db.query(Provider)
+        .options(joinedload(Provider.slots))
+        .filter(Provider.id == provider_id)
+        .first()
+    )
     if provider is None:
         raise HTTPException(status_code=404, detail="Provider not found")
     return provider_public(provider)

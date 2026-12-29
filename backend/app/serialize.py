@@ -52,6 +52,7 @@ def provider_public(provider, include_owner=False):
         "rating": provider.rating or 0,
         "review_count": provider.review_count or 0,
         "created_at": provider.created_at.isoformat() if provider.created_at else None,
+        "min_price": min((slot.price for slot in provider.slots if slot.is_active), default=None),
     }
     if include_owner:
         data["profiles"] = profile_public(provider.owner)
