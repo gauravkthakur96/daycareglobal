@@ -73,7 +73,7 @@ function SearchPage() {
   const ageLabel = AGES.find(item => item.value === age)?.label
 
   return (
-    <div style={{ fontFamily: "'Nunito', sans-serif", background: '#F5F8F7', color: '#172C4D', minHeight: '100vh' }}>
+    <div className="dcg-page" style={{ fontFamily: "'Nunito', sans-serif" }}>
       <Navbar />
 
       <div style={{ maxWidth: 1120, margin: '0 auto', padding: '28px 20px 8px' }}>
@@ -85,22 +85,23 @@ function SearchPage() {
           </p>
         </motion.div>
 
-        <div style={{ marginTop: 20, background: '#fff', border: '1px solid #e7eef2', borderRadius: 24, padding: 12, display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 1fr', gap: 8 }} className="search-filters">
+        <div className="search-filters glass glass-strong" style={{ marginTop: 20, borderRadius: 24, padding: 12, display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 1fr', gap: 8 }}>
           <input
             type="text"
             placeholder="Search by name"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            style={{ border: '1px solid #e7eef2', borderRadius: 16, padding: '12px 14px', fontWeight: 700, outline: 'none', color: '#172C4D' }}
+            className="glass-field"
+            style={{ borderRadius: 16, padding: '12px 14px', fontWeight: 700, outline: 'none', color: '#172C4D' }}
           />
-          <select value={city} onChange={e => updateFilter('city', e.target.value)} style={{ border: '1px solid #e7eef2', borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D', background: '#fff' }}>
+          <select value={city} onChange={e => updateFilter('city', e.target.value)} className="glass-field" style={{ borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D' }}>
             <option value="">All cities</option>
             {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
-          <select value={age} onChange={e => updateFilter('age', e.target.value)} style={{ border: '1px solid #e7eef2', borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D', background: '#fff' }}>
+          <select value={age} onChange={e => updateFilter('age', e.target.value)} className="glass-field" style={{ borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D' }}>
             {AGES.map(item => <option key={item.label} value={item.value}>{item.label}</option>)}
           </select>
-          <select value={type} onChange={e => updateFilter('type', e.target.value)} style={{ border: '1px solid #e7eef2', borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D', background: '#fff' }}>
+          <select value={type} onChange={e => updateFilter('type', e.target.value)} className="glass-field" style={{ borderRadius: 16, padding: '12px 14px', fontWeight: 700, color: '#172C4D' }}>
             {TYPES.map(item => <option key={item.label} value={item.value}>{item.label}</option>)}
           </select>
         </div>
@@ -114,7 +115,7 @@ function SearchPage() {
         {loading && (
           <div className="cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
             {[1, 2, 3].map(i => (
-              <div key={i} style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', border: '1px solid #e7eef2' }}>
+              <div key={i} className="glass" style={{ borderRadius: 22, overflow: 'hidden' }}>
                 <div style={{ height: 168, background: '#eef3f5' }} />
                 <div style={{ padding: 16 }}>
                   <div style={{ height: 14, background: '#eef3f5', borderRadius: 8, width: '70%', marginBottom: 10 }} />
@@ -149,11 +150,12 @@ function SearchPage() {
                 variants={reduceMotion ? undefined : fadeUp}
                 whileHover={reduceMotion ? undefined : { y: -4 }}
                 onClick={() => navigate(`/listing/${provider.id}`)}
-                style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', border: '1px solid #e7eef2', cursor: 'pointer' }}
+                className="glass"
+                style={{ borderRadius: 22, overflow: 'hidden', cursor: 'pointer' }}
               >
                 <div style={{ height: 176, position: 'relative' }}>
                   <SpaceCover type={provider.type} photo={provider.photos?.[0]} alt={provider.name} />
-                  <span style={{ position: 'absolute', top: 12, left: 12, background: 'rgba(255,255,255,.94)', color: '#172C4D', fontSize: 12, fontWeight: 800, padding: '6px 10px', borderRadius: 999 }}>
+                  <span className="glass-chip" style={{ position: 'absolute', top: 12, left: 12, color: '#172C4D', fontSize: 12, fontWeight: 800, padding: '6px 10px', borderRadius: 999 }}>
                     {typeLabel(provider.type)}
                   </span>
                 </div>

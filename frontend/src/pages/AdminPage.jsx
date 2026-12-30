@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, getSession } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
+import BrandLogo from '../components/BrandLogo'
 
 const STATUS_CONFIG = {
   pending:   { label: 'Pending',   bg: '#FEF6E7', color: '#b07010', dot: '#F5A623' },
@@ -83,18 +84,12 @@ export default function AdminPage() {
     <div style={{ fontFamily: "'Nunito',sans-serif", background: '#FFFDF8', minHeight: '100vh' }}>
 
       {/* Nav */}
-      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 40px', background: '#3A3A3A', position: 'sticky', top: 0, zIndex: 200 }}>
+      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 40px', background: '#3A3A3A', position: 'sticky', top: 0, zIndex: 200 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('/')}>
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: 16, letterSpacing: -1 }}>
-              <span style={{ color: '#4AABCF' }}>D</span>
-              <span style={{ color: '#7BBF3E' }}>C</span>
-              <span style={{ color: '#F5A623' }}>G</span>
-            </span>
-          </div>
-          <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 20, fontWeight: 700, color: '#fff' }}>
-            Daycare Global <span style={{ fontSize: 12, background: '#F5A623', padding: '2px 8px', borderRadius: 50, fontFamily: "'Nunito',sans-serif" }}>Admin</span>
+          <span style={{ background: '#fff', borderRadius: 12, padding: '4px 8px', display: 'inline-flex', alignItems: 'center' }}>
+            <BrandLogo />
           </span>
+          <span style={{ fontSize: 12, background: '#F5A623', color: '#fff', padding: '2px 8px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontWeight: 700 }}>Admin</span>
         </div>
         <span style={{ fontSize: 13, color: 'rgba(255,255,255,.6)', fontWeight: 600 }}>
           Logged in as {profile?.full_name}

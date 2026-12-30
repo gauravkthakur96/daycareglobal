@@ -1,10 +1,14 @@
 import { useNavigate } from 'react-router-dom'
+import BrandLogo from '../components/BrandLogo'
 
 function SubmittedPage() {
   const navigate = useNavigate()
   return (
     <div className="min-h-screen bg-[#FFFDF8] flex items-center justify-center px-6">
       <div className="max-w-md w-full bg-white rounded-2xl border border-gray-100 p-10 text-center">
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+          <BrandLogo variant="full" />
+        </div>
         <div className="text-6xl mb-4">🎉</div>
         <h1 className="font-fredoka text-3xl font-bold text-dcg-green mb-3">
           You're listed on Daycare Global!

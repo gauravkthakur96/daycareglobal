@@ -66,7 +66,7 @@ function ListingPage() {
   const startingPrice = slots.length > 0 ? Math.min(...slots.map(s => s.price)) : provider.min_price
 
   return (
-    <div style={{ fontFamily: "'Nunito', sans-serif", background: '#F5F8F7', color: '#172C4D', minHeight: '100vh' }}>
+    <div className="dcg-page" style={{ fontFamily: "'Nunito', sans-serif" }}>
       <Navbar />
 
       <div style={{ maxWidth: 1120, margin: '0 auto', padding: '24px 20px 0' }}>
@@ -115,7 +115,7 @@ function ListingPage() {
               { label: 'Age range', value: `${provider.age_min_months}m – ${provider.age_max_years}y` },
               { label: 'Location', value: provider.city },
             ].map(item => (
-              <div key={item.label} style={{ background: '#fff', border: '1px solid #e7eef2', borderRadius: 18, padding: 16 }}>
+              <div key={item.label} className="glass" style={{ borderRadius: 18, padding: 16 }}>
                 <div style={{ fontSize: 12, fontWeight: 800, color: '#8a97a8' }}>{item.label}</div>
                 <div style={{ fontWeight: 800, marginTop: 4 }}>{item.value}</div>
               </div>
@@ -130,7 +130,7 @@ function ListingPage() {
               <h2 style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 24, marginBottom: 10 }}>Amenities</h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
                 {provider.amenities.map((item, i) => (
-                  <span key={i} style={{ background: '#fff', border: '1px solid #e7eef2', borderRadius: 999, padding: '8px 12px', fontSize: 13, fontWeight: 700 }}>{item}</span>
+                  <span key={i} className="glass-chip" style={{ borderRadius: 999, padding: '8px 12px', fontSize: 13, fontWeight: 700 }}>{item}</span>
                 ))}
               </div>
             </>
@@ -138,7 +138,7 @@ function ListingPage() {
 
           <h2 style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 24, marginBottom: 10 }}>Available slots</h2>
           {slots.length === 0 ? (
-            <div style={{ background: '#fff', borderRadius: 18, padding: 24, textAlign: 'center', color: '#8a97a8', fontWeight: 700 }}>
+            <div className="glass" style={{ borderRadius: 18, padding: 24, textAlign: 'center', color: '#8a97a8', fontWeight: 700 }}>
               No slots available yet. Check back soon.
             </div>
           ) : (
@@ -149,6 +149,7 @@ function ListingPage() {
                 return (
                   <motion.button
                     key={slot.id}
+                    className="glass"
                     onClick={() => setSelectedSlot(isSelected ? null : slot)}
                     whileHover={reduceMotion ? undefined : { y: -2 }}
                     whileTap={reduceMotion ? undefined : { scale: 0.98 }}
@@ -157,7 +158,7 @@ function ListingPage() {
                       padding: 16,
                       borderRadius: 18,
                       border: isSelected ? '2px solid #43ACD0' : '1px solid #e7eef2',
-                      background: isSelected ? '#E7F6FB' : '#fff',
+                      background: isSelected ? 'rgba(231,246,251,.82)' : 'rgba(255,255,255,.55)',
                       cursor: 'pointer',
                     }}
                   >
@@ -181,8 +182,8 @@ function ListingPage() {
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className="booking-card-sticky"
-            style={{ background: '#fff', borderRadius: 24, border: '1px solid #e7eef2', padding: 22, position: 'sticky', top: 96 }}
+            className="booking-card-sticky glass glass-strong"
+            style={{ borderRadius: 24, padding: 22, position: 'sticky', top: 96 }}
           >
             {selectedSlot ? (
               <>
@@ -222,7 +223,8 @@ function ListingPage() {
                 }
                 navigate(bookingPath)
               }}
-              style={{ width: '100%', background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 16, padding: '14px 16px', fontWeight: 800, cursor: 'pointer', marginBottom: 12 }}
+              className="glass-btn"
+              style={{ width: '100%', borderRadius: 16, padding: '14px 16px', fontWeight: 800, cursor: 'pointer', marginBottom: 12 }}
             >
               {selectedSlot ? `Book — ₹${selectedSlot.price.toLocaleString()}` : 'Select a slot to book'}
             </motion.button>

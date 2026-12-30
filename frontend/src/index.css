@@ -13,14 +13,80 @@
 body {
   font-family: 'Nunito', sans-serif;
   background-color: #F5F8F7;
+  background-image:
+    radial-gradient(900px 420px at 8% -10%, rgba(67, 172, 208, 0.28), transparent 60%),
+    radial-gradient(760px 380px at 96% 8%, rgba(255, 165, 27, 0.22), transparent 58%),
+    radial-gradient(640px 360px at 70% 100%, rgba(123, 191, 62, 0.16), transparent 62%);
+  background-attachment: fixed;
   color: #172C4D;
+}
+
+.dcg-page {
+  min-height: 100vh;
+  background: transparent;
+  color: #172C4D;
+}
+
+.glass {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.46));
+  border: 1px solid rgba(255,255,255,0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -1px 0 rgba(255,255,255,0.28),
+    0 18px 40px rgba(23,44,77,0.08);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.58));
+}
+
+.glass-chip {
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.glass-btn {
+  background: linear-gradient(180deg, #ffb84a, #FFA51B);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 18px rgba(255,165,27,0.28);
+  color: #fff;
+}
+
+.glass-field {
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
 }
 
 /* ── MOBILE GLOBAL FIXES ── */
 * { box-sizing: border-box; }
 img { max-width: 100%; }
 
+.brand-logo {
+  height: 50px;
+  width: auto;
+  max-width: none;
+}
+
+.brand-logo-full {
+  height: auto;
+  width: min(200px, 62vw);
+}
+
+@media (max-width: 480px) {
+  .brand-logo { height: 42px; }
+  .brand-logo-full { width: min(180px, 70vw); height: auto; }
+}
+
 @media (max-width: 768px) {
+  .dcg-nav { padding: 6px 10px 6px 12px !important; }
+
   /* Hero grid → stack */
   .hero-grid { grid-template-columns: 1fr !important; }
   .hero-right { display: none !important; }
@@ -62,8 +128,6 @@ img { max-width: 100%; }
   .admin-stats { grid-template-columns: 1fr 1fr !important; }
   .booking-detail-grid { grid-template-columns: 1fr 1fr !important; }
 
-  /* Nav */
-  .dcg-nav { padding: 12px 16px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

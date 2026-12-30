@@ -14,7 +14,7 @@ export default function AuthPage() {
   }, [ready, user])
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F8F7' }}>
+    <div className="dcg-page">
       <Navbar />
     </div>
   )

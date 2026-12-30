@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { api } from '../lib/api'
 import Navbar from '../components/Navbar'
+import GrowthPillars from '../components/GrowthPillars'
 import { useAuth } from '../lib/auth-context'
 import { SpaceCover } from '../components/illustrations'
 import { fadeUp, stagger } from '../lib/motion'
@@ -64,7 +65,7 @@ export default function HomePage() {
   }
 
   return (
-    <div style={{ fontFamily: "'Nunito', sans-serif", background: '#F5F8F7', color: '#172C4D', minHeight: '100vh' }}>
+    <div className="dcg-page" style={{ fontFamily: "'Nunito', sans-serif" }}>
       <Navbar />
 
       <section style={{ position: 'relative', overflow: 'hidden', padding: '28px 20px 12px' }}>
@@ -73,7 +74,7 @@ export default function HomePage() {
 
         <div className="hero-grid" style={{ position: 'relative', maxWidth: 1120, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: 36, alignItems: 'center', padding: '28px 8px 12px' }}>
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid #e4ebf1', borderRadius: 999, padding: '6px 12px', fontSize: 12, fontWeight: 800, color: '#3d7a28', marginBottom: 18 }}>
+            <div className="glass-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 999, padding: '6px 12px', fontSize: 12, fontWeight: 800, color: '#3d7a28', marginBottom: 18 }}>
               Verified spaces for your child
             </div>
             <h1 className="hero-h1" style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 52, lineHeight: 1.08, fontWeight: 700, marginBottom: 16 }}>
@@ -83,7 +84,7 @@ export default function HomePage() {
               Discover, compare and book verified daycares, play schools and playing arenas near you.
             </p>
 
-            <div style={{ background: '#fff', borderRadius: 24, padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 8, boxShadow: '0 16px 40px rgba(23,44,77,.08)', border: '1px solid #e7eef2' }} className="search-panel">
+            <div className="search-panel glass glass-strong" style={{ borderRadius: 24, padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 8 }}>
               <label style={{ padding: '8px 12px' }}>
                 <div style={{ fontSize: 11, fontWeight: 800, color: '#8a97a8', marginBottom: 2 }}>Location</div>
                 <select value={city} onChange={e => setCity(e.target.value)} style={{ width: '100%', border: 'none', outline: 'none', fontWeight: 800, color: '#172C4D', background: 'transparent' }}>
@@ -105,7 +106,8 @@ export default function HomePage() {
               <motion.button
                 onClick={handleSearch}
                 whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                style={{ background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 18, padding: '0 22px', fontWeight: 800, cursor: 'pointer', minHeight: 56 }}
+                className="glass-btn"
+                style={{ borderRadius: 18, padding: '0 22px', fontWeight: 800, cursor: 'pointer', minHeight: 56 }}
               >
                 Search
               </motion.button>
@@ -124,7 +126,7 @@ export default function HomePage() {
               alt="A parent and child together at a daycare table"
               style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 32, display: 'block' }}
             />
-            <div style={{ position: 'absolute', left: 18, bottom: 18, background: 'rgba(255,255,255,.94)', borderRadius: 18, padding: '10px 14px', boxShadow: '0 10px 24px rgba(23,44,77,.12)' }}>
+            <div className="glass glass-strong" style={{ position: 'absolute', left: 18, bottom: 18, borderRadius: 18, padding: '10px 14px' }}>
               <div style={{ fontSize: 11, fontWeight: 800, color: '#8a97a8' }}>A calmer first day</div>
               <div style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 18, fontWeight: 700 }}>Care that feels familiar</div>
             </div>
@@ -133,7 +135,7 @@ export default function HomePage() {
       </section>
 
       <section style={{ maxWidth: 1120, margin: '8px auto 0', padding: '0 20px' }}>
-        <div style={{ background: '#fff', borderRadius: 24, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: 8, border: '1px solid #e7eef2' }} className="trust-row">
+        <div className="trust-row glass" style={{ borderRadius: 24, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: 8 }}>
           {[
             { title: 'Verified listings', copy: 'Spaces reviewed before they go live' },
             { title: 'Real parent reviews', copy: 'Ratings from families who booked' },
@@ -147,13 +149,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <GrowthPillars />
+
       <section style={{ maxWidth: 1120, margin: '0 auto', padding: '48px 20px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', marginBottom: 20, gap: 12 }}>
           <div>
             <h2 style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 30, marginBottom: 4 }}>Popular categories</h2>
             <p style={{ color: '#6b7a8d', fontWeight: 600, fontSize: 14 }}>Find the right space for your child’s age and day.</p>
           </div>
-          <button onClick={() => navigate('/search')} style={{ background: '#fff', border: '1px solid #e4ebf1', borderRadius: 999, padding: '8px 14px', fontWeight: 800, cursor: 'pointer', color: '#172C4D' }}>Explore all</button>
+          <button className="glass-chip" onClick={() => navigate('/search')} style={{ borderRadius: 999, padding: '8px 14px', fontWeight: 800, cursor: 'pointer', color: '#172C4D' }}>Explore all</button>
         </div>
         <motion.div className="cat-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} variants={reduceMotion ? undefined : stagger} initial={reduceMotion ? false : 'hidden'} whileInView={reduceMotion ? undefined : 'show'} viewport={{ once: true }}>
           {CATEGORIES.map(cat => (
@@ -162,7 +166,8 @@ export default function HomePage() {
               variants={reduceMotion ? undefined : fadeUp}
               whileHover={reduceMotion ? undefined : { y: -4 }}
               onClick={() => navigate(`/search?type=${cat.type}`)}
-              style={{ textAlign: 'left', background: '#fff', border: '1px solid #e7eef2', borderRadius: 24, overflow: 'hidden', cursor: 'pointer', padding: 0 }}
+              className="glass"
+              style={{ textAlign: 'left', borderRadius: 24, overflow: 'hidden', cursor: 'pointer', padding: 0 }}
             >
               <img src={cat.image} alt={cat.title} style={{ width: '100%', height: 168, objectFit: 'cover', display: 'block' }} />
               <div style={{ padding: 18 }}>
@@ -190,7 +195,8 @@ export default function HomePage() {
                 variants={reduceMotion ? undefined : fadeUp}
                 whileHover={reduceMotion ? undefined : { y: -4 }}
                 onClick={() => navigate(`/listing/${provider.id}`)}
-                style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', border: '1px solid #e7eef2', cursor: 'pointer' }}
+                className="glass"
+                style={{ borderRadius: 22, overflow: 'hidden', cursor: 'pointer' }}
               >
                 <div style={{ height: 168 }}>
                   <SpaceCover type={provider.type} photo={provider.photos?.[0]} alt={provider.name} />
@@ -219,7 +225,7 @@ export default function HomePage() {
             <h2 style={{ fontFamily: "'Fredoka',sans-serif", color: '#fff', fontSize: 28, marginBottom: 6 }}>Run a daycare or play school?</h2>
             <p style={{ color: 'rgba(255,255,255,.7)', fontWeight: 600 }}>List your space and receive booking requests from parents.</p>
           </div>
-          <button onClick={() => user?.role === 'provider' ? navigate('/dashboard') : openAuth({ mode: 'signup', next: '/onboard' })} style={{ background: '#FFA51B', color: '#fff', border: 'none', borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
+          <button className="glass-btn" onClick={() => user?.role === 'provider' ? navigate('/dashboard') : openAuth({ mode: 'signup', next: '/onboard' })} style={{ borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
         </div>
       </section>
 

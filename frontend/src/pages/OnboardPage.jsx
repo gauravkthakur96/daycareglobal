@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { api, getSession } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
+import BrandLogo from '../components/BrandLogo'
 
 const AMENITIES = [
   '❄️ AC facility',
@@ -111,19 +112,8 @@ function OnboardPage() {
     <div className="min-h-screen bg-[#FFFDF8]">
 
       {/* Nav */}
-      <nav className="bg-white border-b border-gray-100 px-8 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-          <div className="w-9 h-9 rounded-lg bg-dcg-dark flex items-center justify-center">
-            <span className="font-fredoka font-bold text-sm">
-              <span className="text-dcg-blue">D</span>
-              <span className="text-dcg-green">C</span>
-              <span className="text-dcg-orange">G</span>
-            </span>
-          </div>
-          <span className="font-fredoka text-xl font-bold text-dcg-dark">
-            Daycare <span className="text-dcg-blue">Global</span>
-          </span>
-        </div>
+      <nav className="bg-white border-b border-gray-100 px-8 py-2 flex items-center justify-between">
+        <BrandLogo onClick={() => navigate('/')} />
         <span className="text-sm text-gray-400 font-semibold">Provider registration</span>
       </nav>
 

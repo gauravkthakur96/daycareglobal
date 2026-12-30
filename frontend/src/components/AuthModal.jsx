@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { api, saveSession } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
+import BrandLogo from './BrandLogo'
 
 export default function AuthModal() {
   const { authOpen, authMode, setAuthMode, closeAuth, completeAuth } = useAuth()
@@ -65,7 +66,8 @@ export default function AuthModal() {
         position: 'fixed',
         inset: 0,
         zIndex: 400,
-        background: 'rgba(23,44,77,.46)',
+        background: 'rgba(23,44,77,.28)',
+        backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -76,18 +78,20 @@ export default function AuthModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
+        className="glass glass-strong"
         onClick={event => event.stopPropagation()}
         style={{
           width: '100%',
           maxWidth: 440,
-          background: '#fff',
           borderRadius: 28,
           padding: 24,
-          boxShadow: '0 24px 60px rgba(23,44,77,.18)',
           maxHeight: '90vh',
           overflow: 'auto',
         }}
       >
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}>
+          <BrandLogo variant="full" />
+        </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12, marginBottom: 16 }}>
           <div>
             <h2 id="auth-modal-title" style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 28, color: '#172C4D', marginBottom: 4 }}>
@@ -186,11 +190,9 @@ export default function AuthModal() {
           <button
             type="submit"
             disabled={loading}
+            className="glass-btn"
             style={{
               width: '100%',
-              background: '#FFA51B',
-              color: '#fff',
-              border: 'none',
               borderRadius: 16,
               padding: '14px 16px',
               fontWeight: 800,
@@ -208,13 +210,13 @@ export default function AuthModal() {
 
 const fieldStyle = {
   width: '100%',
-  border: '1px solid #e4ebf1',
+  border: '1px solid rgba(255,255,255,0.8)',
   borderRadius: 14,
   padding: '12px 14px',
   fontWeight: 700,
   color: '#172C4D',
   outline: 'none',
-  background: '#fff',
+  background: 'rgba(255,255,255,0.62)',
 }
 
 const errorStyle = { color: '#dc2626', fontSize: 12, fontWeight: 700, marginTop: 4 }

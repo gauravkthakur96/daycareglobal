@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
+import BrandLogo from '../components/BrandLogo'
 
 const PARENT_STEPS = [
   {
@@ -192,19 +193,8 @@ export default function HowItWorksPage() {
     <div style={{ fontFamily: "'Nunito',sans-serif", background: '#FFFDF8', color: '#3A3A3A', minHeight: '100vh' }}>
 
       {/* Nav */}
-      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 40px', background: 'rgba(255,253,248,.95)', backdropFilter: 'blur(12px)', borderBottom: '1.5px solid rgba(74,171,207,.12)', position: 'sticky', top: 0, zIndex: 200 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => navigate('/')}>
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: '#3A3A3A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: 16, letterSpacing: -1 }}>
-              <span style={{ color: '#4AABCF' }}>D</span>
-              <span style={{ color: '#7BBF3E' }}>C</span>
-              <span style={{ color: '#F5A623' }}>G</span>
-            </span>
-          </div>
-          <span style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 20, fontWeight: 700 }}>
-            Daycare <span style={{ color: '#4AABCF' }}>Global</span>
-          </span>
-        </div>
+      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 40px', background: 'rgba(255,253,248,.95)', backdropFilter: 'blur(12px)', borderBottom: '1.5px solid rgba(74,171,207,.12)', position: 'sticky', top: 0, zIndex: 200 }}>
+        <BrandLogo onClick={() => navigate('/')} />
         <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={() => navigate('/search')} style={{ background: 'transparent', border: '1.5px solid #dde4ed', padding: '8px 18px', borderRadius: 50, fontFamily: "'Nunito',sans-serif", fontSize: 14, fontWeight: 700, cursor: 'pointer', color: '#3A3A3A' }}>
             Find a space 🔍
