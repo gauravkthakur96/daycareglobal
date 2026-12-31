@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { api } from '../lib/api'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 import { EmptySearchArt, SpaceCover } from '../components/illustrations'
 import { fadeUp, stagger } from '../lib/motion'
 
@@ -181,6 +182,8 @@ function SearchPage() {
           .search-filters { grid-template-columns: 1fr !important; }
         }
       `}</style>
+
+      <Footer />
     </div>
   )
 }

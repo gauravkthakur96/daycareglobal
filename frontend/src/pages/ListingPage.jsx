@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { api, getSession } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 import { SpaceCover } from '../components/illustrations'
 
 function typeLabel(type) {
@@ -245,6 +246,8 @@ function ListingPage() {
           .grid-2 { grid-template-columns: 1fr !important; }
         }
       `}</style>
+
+      <Footer />
     </div>
   )
 }

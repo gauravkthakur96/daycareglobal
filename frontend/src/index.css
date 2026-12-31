@@ -23,6 +23,8 @@ body {
 
 .dcg-page {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: transparent;
   color: #172C4D;
 }

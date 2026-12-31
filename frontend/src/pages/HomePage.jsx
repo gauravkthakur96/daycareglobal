@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { api } from '../lib/api'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 import GrowthPillars from '../components/GrowthPillars'
+import WhyChoose from '../components/WhyChoose'
 import { useAuth } from '../lib/auth-context'
 import { SpaceCover } from '../components/illustrations'
 import { fadeUp, stagger } from '../lib/motion'
@@ -151,6 +153,8 @@ export default function HomePage() {
 
       <GrowthPillars />
 
+      <WhyChoose />
+
       <section style={{ maxWidth: 1120, margin: '0 auto', padding: '48px 20px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', marginBottom: 20, gap: 12 }}>
           <div>
@@ -228,6 +232,8 @@ export default function HomePage() {
           <button className="glass-btn" onClick={() => user?.role === 'provider' ? navigate('/dashboard') : openAuth({ mode: 'signup', next: '/onboard' })} style={{ borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
         </div>
       </section>
+
+      <Footer />
 
       <style>{`
         @media (max-width: 860px) {
