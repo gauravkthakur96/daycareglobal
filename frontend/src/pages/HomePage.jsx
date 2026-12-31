@@ -6,7 +6,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import GrowthPillars from '../components/GrowthPillars'
 import WhyChoose from '../components/WhyChoose'
-import { useAuth } from '../lib/auth-context'
+import ProviderSpaceCta from '../components/ProviderSpaceCta'
 import { SpaceCover } from '../components/illustrations'
 import { fadeUp, stagger } from '../lib/motion'
 
@@ -45,7 +45,6 @@ export default function HomePage() {
   const [age, setAge] = useState('')
   const [type, setType] = useState('')
   const navigate = useNavigate()
-  const { user, openAuth } = useAuth()
 
   useEffect(() => {
     async function fetchProviders() {
@@ -67,16 +66,16 @@ export default function HomePage() {
   }
 
   return (
-    <div className="dcg-page" style={{ fontFamily: "'Nunito', sans-serif" }}>
+    <div className="dcg-page home-page" style={{ fontFamily: "'Nunito', sans-serif" }}>
       <Navbar />
 
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '28px 20px 12px' }}>
+      <section className="home-hero" style={{ position: 'relative', overflow: 'hidden', padding: '28px 20px 12px' }}>
         <div style={{ position: 'absolute', width: 280, height: 280, borderRadius: '50%', background: '#43ACD0', opacity: 0.08, top: -80, left: -60 }} />
         <div style={{ position: 'absolute', width: 220, height: 220, borderRadius: '46% 54% 40% 60%', background: '#FFA51B', opacity: 0.08, right: -40, bottom: 20 }} />
 
         <div className="hero-grid" style={{ position: 'relative', maxWidth: 1120, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: 36, alignItems: 'center', padding: '28px 8px 12px' }}>
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="glass-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 999, padding: '6px 12px', fontSize: 12, fontWeight: 800, color: '#3d7a28', marginBottom: 18 }}>
+            <div className="glass-chip hero-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 999, padding: '6px 12px', fontSize: 12, fontWeight: 800, color: '#3d7a28', marginBottom: 18 }}>
               Verified spaces for your child
             </div>
             <h1 className="hero-h1" style={{ fontFamily: "'Fredoka',sans-serif", fontSize: 52, lineHeight: 1.08, fontWeight: 700, marginBottom: 16 }}>
@@ -223,23 +222,34 @@ export default function HomePage() {
         </section>
       )}
 
-      <section style={{ maxWidth: 1120, margin: '0 auto 48px', padding: '0 20px' }}>
-        <div style={{ background: '#172C4D', borderRadius: 28, padding: '32px 28px', display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-          <div>
-            <h2 style={{ fontFamily: "'Fredoka',sans-serif", color: '#fff', fontSize: 28, marginBottom: 6 }}>Run a daycare or play school?</h2>
-            <p style={{ color: 'rgba(255,255,255,.7)', fontWeight: 600 }}>List your space and receive booking requests from parents.</p>
-          </div>
-          <button className="glass-btn" onClick={() => user?.role === 'provider' ? navigate('/dashboard') : openAuth({ mode: 'signup', next: '/onboard' })} style={{ borderRadius: 999, padding: '12px 18px', fontWeight: 800, cursor: 'pointer' }}>List your space</button>
-        </div>
-      </section>
+      <div className="home-cta-clearance" aria-hidden="true" />
+
+      <ProviderSpaceCta />
 
       <Footer />
 
       <style>{`
+        .home-page { overflow-x: clip; }
+        .home-cta-clearance { height: 112px; }
         @media (max-width: 860px) {
           .search-panel { grid-template-columns: 1fr !important; }
           .trust-row { grid-template-columns: 1fr !important; }
           .hero-photo img { height: 280px !important; }
+        }
+        @media (max-width: 480px) {
+          .home-cta-clearance { height: 120px; }
+        }
+        @media (max-width: 480px) and (max-height: 720px) {
+          .home-hero { padding-top: 12px !important; padding-bottom: 4px !important; }
+          .hero-grid { padding-top: 8px !important; padding-bottom: 4px !important; }
+          .hero-h1 { font-size: 26px !important; margin-bottom: 10px !important; }
+          .hero-sub { margin-bottom: 12px !important; }
+          .hero-chip { margin-bottom: 10px !important; }
+        }
+        @media (max-width: 340px) {
+          .hero-h1 { font-size: 24px !important; margin-bottom: 8px !important; }
+          .hero-sub { margin-bottom: 10px !important; }
+          .search-panel .glass-btn { min-height: 48px !important; }
         }
       `}</style>
     </div>
